@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MediCore — Sistema de Expediente Médico</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+      <div class="brand-text">
+        <span class="brand-name">MediCore</span>
+        <span class="brand-sub">Sistema Médico</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <span class="nav-label">Principal</span>
+      <a href="#" class="nav-item active" data-section="dashboard">
+        <i class="fa-solid fa-gauge-high"></i><span>Dashboard</span>
+      </a>
+      <a href="#" class="nav-item" data-section="pacientes">
+        <i class="fa-solid fa-users"></i><span>Pacientes</span>
+      </a>
+      <a href="#" class="nav-item" data-section="medicos">
+        <i class="fa-solid fa-user-doctor"></i><span>Médicos</span>
+      </a>
+
+      <span class="nav-label">Gestión</span>
+      <a href="#" class="nav-item" data-section="citas">
+        <i class="fa-solid fa-calendar-check"></i><span>Citas</span>
+      </a>
+      <a href="#" class="nav-item" data-section="historial">
+        <i class="fa-solid fa-file-medical"></i><span>Historial Clínico</span>
+      </a>
+
+      <span class="nav-label">Clínica</span>
+      <a href="#" class="nav-item" data-section="medicamentos">
+        <i class="fa-solid fa-pills"></i><span>Medicamentos</span>
+      </a>
+      <a href="#" class="nav-item" data-section="resultados">
+        <i class="fa-solid fa-flask"></i><span>Resultados de Lab</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-card">
+        <div class="user-avatar">JD</div>
+        <div class="user-info">
+          <span class="user-name">Dr. J. Díaz</span>
+          <span class="user-role">Administrador</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main-wrapper">
+    <!-- NAVBAR -->
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+      <div class="topbar-title" id="topbarTitle">Dashboard</div>
+      <div class="topbar-actions">
+        <button class="btn-icon" title="Notificaciones"><i class="fa-solid fa-bell"></i><span class="badge">3</span></button>
+        <button class="btn-icon" title="Configuración"><i class="fa-solid fa-gear"></i></button>
+        <div class="topbar-avatar">JD</div>
+      </div>
+    </header>
+
+    <!-- CONTENIDO -->
+    <main class="content">
+
+      <!-- ===== DASHBOARD ===== -->
+      <section id="section-dashboard" class="section active">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Bienvenido al sistema</h1>
+            <p class="page-sub">Resumen general de actividad clínica</p>
+          </div>
+          <div class="date-badge"><i class="fa-regular fa-calendar"></i> <span id="currentDate"></span></div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card stat-blue">
+            <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+            <div class="stat-info">
+              <span class="stat-label">Total Pacientes</span>
+              <span class="stat-value" id="statPacientes">—</span>
+            </div>
+            <div class="stat-trend"><i class="fa-solid fa-arrow-trend-up"></i> Activos</div>
+          </div>
+          <div class="stat-card stat-teal">
+            <div class="stat-icon"><i class="fa-solid fa-calendar-check"></i></div>
+            <div class="stat-info">
+              <span class="stat-label">Total Citas</span>
+              <span class="stat-value" id="statCitas">—</span>
+            </div>
+            <div class="stat-trend"><i class="fa-solid fa-clock"></i> Programadas</div>
+          </div>
+          <div class="stat-card stat-indigo">
+            <div class="stat-icon"><i class="fa-solid fa-user-doctor"></i></div>
+            <div class="stat-info">
+              <span class="stat-label">Total Médicos</span>
+              <span class="stat-value" id="statMedicos">—</span>
+            </div>
+            <div class="stat-trend"><i class="fa-solid fa-stethoscope"></i> En servicio</div>
+          </div>
+          <div class="stat-card stat-rose">
+            <div class="stat-icon"><i class="fa-solid fa-flask"></i></div>
+            <div class="stat-info">
+              <span class="stat-label">Resultados Lab</span>
+              <span class="stat-value" id="statResultados">—</span>
+            </div>
+            <div class="stat-trend"><i class="fa-solid fa-microscope"></i> Procesados</div>
+          </div>
+        </div>
+
+        <div class="dashboard-bottom">
+          <div class="card">
+            <div class="card-header"><i class="fa-solid fa-circle-info"></i> Estado del sistema</div>
+            <div class="system-status">
+              <div class="status-item"><span class="dot dot-green"></span> API Backend conectada</div>
+              <div class="status-item"><span class="dot dot-green"></span> Base de datos activa</div>
+              <div class="status-item"><span class="dot dot-yellow"></span> Sincronización en progreso</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><i class="fa-solid fa-bolt"></i> Accesos rápidos</div>
+            <div class="quick-actions">
+              <button class="quick-btn" onclick="navigate('pacientes')"><i class="fa-solid fa-user-plus"></i> Nuevo Paciente</button>
+              <button class="quick-btn" onclick="navigate('citas')"><i class="fa-solid fa-calendar-plus"></i> Nueva Cita</button>
+              <button class="quick-btn" onclick="navigate('resultados')"><i class="fa-solid fa-vial"></i> Nuevo Resultado</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== PACIENTES ===== -->
+      <section id="section-pacientes" class="section">
+        <div class="page-header">
+          <div><h1 class="page-title">Pacientes</h1><p class="page-sub">Registro y gestión de pacientes</p></div>
+          <button class="btn-primary" onclick="toggleForm('form-paciente')"><i class="fa-solid fa-plus"></i> Nuevo Paciente</button>
+        </div>
+          <div id="form-editar-paciente" class="collapsible-form">
+  <input type="hidden" id="edit-pac-id">
+
+  <div class="form-grid">
+    <div class="form-group">
+      <label>Nombre</label>
+      <input id="edit-pac-nombre">
+    </div>
+
+    <div class="form-group">
+      <label>Apellido</label>
+      <input id="edit-pac-apellido">
+    </div>
+
+    <div class="form-group">
+      <label>Fecha de nacimiento</label>
+      <input id="edit-pac-fecha_nacimiento" type="date">
+    </div>
+
+    <div class="form-group">
+      <label>Teléfono</label>
+      <input id="edit-pac-telefono">
+    </div>
+
+    <div class="form-group">
+      <label>Correo</label>
+      <input id="edit-pac-correo">
+    </div>
+
+    <div class="form-group full-width">
+      <label>Dirección</label>
+      <input id="edit-pac-direccion">
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <button class="btn-secondary" onclick="toggleForm('form-editar-paciente')">Cancelar</button>
+    <button class="btn-primary" onclick="actualizarPaciente()">Guardar Cambios</button>
+  </div>
+</div>
+
+        <div class="collapsible-form" id="form-paciente">
+          <div class="card form-card">
+            <div class="card-header"><i class="fa-solid fa-user-plus"></i> Registrar Paciente</div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Nombre</label>
+                <input type="text" id="pac-nombre" placeholder="Ej. María"/>
+              </div>
+              <div class="form-group">
+                <label>Apellido</label>
+                <input type="text" id="pac-apellido" placeholder="Ej. González"/>
+              </div>
+              <div class="form-group">
+                <label>Fecha de Nacimiento</label>
+                <input type="date" id="pac-fecha_nacimiento"/>
+              </div>
+              <div class="form-group">
+                <label>Teléfono</label>
+                <input type="tel" id="pac-telefono" placeholder="Ej. 9611234567"/>
+              </div>
+              <div class="form-group">
+                <label>Correo electrónico</label>
+                <input type="email" id="pac-correo" placeholder="correo@ejemplo.com"/>
+              </div>
+              <div class="form-group full-width">
+                <label>Dirección</label>
+                <input type="text" id="pac-direccion" placeholder="Calle, Colonia, Ciudad"/>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn-secondary" onclick="toggleForm('form-paciente')">Cancelar</button>
+              <button class="btn-primary" onclick="crearPaciente()"><i class="fa-solid fa-save"></i> Guardar Paciente</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulario edición paciente (oculto) -->
+        <div class="collapsible-form" id="form-paciente-edit">
+          <div class="card form-card">
+            <div class="card-header"><i class="fa-solid fa-user-pen"></i> Editar Paciente</div>
+            <input type="hidden" id="pac-edit-id"/>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Nombre</label>
+                <input type="text" id="pac-edit-nombre" placeholder="Ej. María"/>
+              </div>
+              <div class="form-group">
+                <label>Apellido</label>
+                <input type="text" id="pac-edit-apellido" placeholder="Ej. González"/>
+              </div>
+              <div class="form-group">
+                <label>Fecha de Nacimiento</label>
+                <input type="date" id="pac-edit-fecha_nacimiento"/>
+              </div>
+              <div class="form-group">
+                <label>Teléfono</label>
+                <input type="tel" id="pac-edit-telefono" placeholder="Ej. 9611234567"/>
+              </div>
+              <div class="form-group">
+                <label>Correo electrónico</label>
+                <input type="email" id="pac-edit-correo" placeholder="correo@ejemplo.com"/>
+              </div>
+              <div class="form-group full-width">
+                <label>Dirección</label>
+                <input type="text" id="pac-edit-direccion" placeholder="Calle, Colonia, Ciudad"/>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn-secondary" onclick="toggleForm('form-paciente-edit')">Cancelar</button>
+              <button class="btn-primary" onclick="actualizarPaciente()"><i class="fa-solid fa-save"></i> Actualizar Paciente</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <i class="fa-solid fa-table"></i> Lista de Pacientes
+            <button class="btn-refresh" onclick="cargarPacientes()"><i class="fa-solid fa-rotate"></i></button>
+          </div>
+          <div class="table-wrapper">
+            <table id="tabla-pacientes">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Nombre</th>
+                  <th>Apellido</th>
+                  <th>F. Nacimiento</th>
+                  <th>Teléfono</th>
+                  <th>Correo</th>
+                  <th>Dirección</th>
+                  <th>Acciones</th>
+                  
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td colspan="8" class="empty-row"><i class="fa-solid fa-spinner fa-spin"></i> Cargando...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      
+
+      <!-- ===== MÉDICOS ===== -->
+      <section id="section-medicos" class="section">
+        <div class="page-header">
+          <div><h1 class="page-title">Médicos</h1><p class="page-sub">Directorio de personal médico</p></div>
+          <button class="btn-primary" onclick="toggleForm('form-medico')"><i class="fa-solid fa-plus"></i> Nuevo Médico</button>
+        </div>
+        <div id="form-editar-medico" class="collapsible-form">
+
+  <input type="hidden" id="edit-med-id">
+
+  <div class="form-grid">
+
+    <div class="form-group">
+      <label>Nombre</label>
+      <input id="edit-med-nombre" placeholder="Nombre del médico">
+    </div>
+
+    <div class="form-group">
+      <label>Especialidad</label>
+      <input id="edit-med-especialidad" placeholder="Especialidad">
+    </div>
+
+    <div class="form-group">
+      <label>Teléfono</label>
+      <input id="edit-med-telefono" placeholder="Teléfono">
+    </div>
+
+    <div class="form-group">
+      <label>Correo</label>
+      <input id="edit-med-correo" placeholder="Correo electrónico">
+    </div>
+
+  </div>
+
+  <div class="form-actions">
+    <button class="btn-secondary" onclick="toggleForm('form-editar-medico')">Cancelar</button>
+    <button class="btn-primary" onclick="actualizarMedico()">Guardar Cambios</button>
+  </div>
+
+</div>
+
+        <div class="collapsible-form" id="form-medico">
+          <div class="card form-card">
+            <div class="card-header"><i class="fa-solid fa-user-doctor"></i> Registrar Médico</div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Nombre completo</label>
+                <input type="text" id="med-nombre" placeholder="Dr. Nombre Apellido"/>
+              </div>
+              <div class="form-group">
+                <label>Especialidad</label>
+                <input type="text" id="med-especialidad" placeholder="Ej. Cardiología"/>
+              </div>
+              <div class="form-group">
+                <label>Teléfono</label>
+                <input type="tel" id="med-telefono" placeholder="Ej. 9619876543"/>
+              </div>
+              <div class="form-group">
+                <label>Correo electrónico</label>
+                <input type="email" id="med-correo" placeholder="doctor@clinica.com"/>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn-secondary" onclick="toggleForm('form-medico')">Cancelar</button>
+              <button class="btn-primary" onclick="crearMedico()"><i class="fa-solid fa-save"></i> Guardar Médico</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulario edición médico (oculto) -->
+        <div class="collapsible-form" id="form-medico-edit">
+          <div class="card form-card">
+            <div class="card-header"><i class="fa-solid fa-user-pen"></i> Editar Médico</div>
+            <input type="hidden" id="med-edit-id"/>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Nombre completo</label>
+                <input type="text" id="med-edit-nombre" placeholder="Dr. Nombre Apellido"/>
+              </div>
+              <div class="form-group">
+                <label>Especialidad</label>
+                <input type="text" id="med-edit-especialidad" placeholder="Ej. Cardiología"/>
+              </div>
+              <div class="form-group">
+                <label>Teléfono</label>
+                <input type="tel" id="med-edit-telefono" placeholder="Ej. 9619876543"/>
+              </div>
+              <div class="form-group">
+                <label>Correo electrónico</label>
+                <input type="email" id="med-edit-correo" placeholder="doctor@clinica.com"/>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn-secondary" onclick="toggleForm('form-medico-edit')">Cancelar</button>
+              <button class="btn-primary" onclick="actualizarMedico()"><i class="fa-solid fa-save"></i> Actualizar Médico</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <i class="fa-solid fa-table"></i> Lista de Médicos
+            <button class="btn-refresh" onclick="cargarMedicos()"><i class="fa-solid fa-rotate"></i></button>
+          </div>
+          <div class="table-wrapper">
+            <table id="tabla-medicos">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Nombre</th>
+                  <th>Especialidad</th>
+                  <th>Teléfono</th>
+                  <th>Correo</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td colspan="6" class="empty-row"><i class="fa-solid fa-spinner fa-spin"></i> Cargando...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== CITAS ===== -->
+      <section id="section-citas" class="section">
+        <div class="page-header">
+          <div><h1 class="page-title">Citas</h1><p class="page-sub">Agenda y programación de citas médicas</p></div>
+          <button class="btn-primary" onclick="toggleForm('form-cita')"><i class="fa-solid fa-plus"></i> Nueva Cita</button>
+        </div>
+        <div id="form-editar-cita" class="collapsible-form">
+
+      <input type="hidden" id="edit-cita-id"    >
+
+      <div class="form-grid"    >
+
+        <div class="form-group">
+          <label>ID Paciente</label>
+          <input id="edit-cita-id_paciente" type="number">
+        </div   >
+
+        <div class="form-group">
+          <label>ID Médico</label>
+          <input id="edit-cita-id_medico" type="number">
+        </div   >
+
+        <div class="form-group">
+          <label>Fecha de la cita</label>
+          <input id="edit-cita-fecha_cita" type="date">
+        </div   >
+
+        <div class="form-group">
+          <label>Hora de la cita</label>
+          <input id="edit-cita-hora_cita" type="time">
+        </div   >
+
+        <div class="form-group">
+          <label>Estado</label>
+          <select id="edit-cita-estado">
+            <option value="pendiente">Pendiente</option>
+            <option value="completada">Completada</option>
+            <option value="cancelada">Cancelada</option>
+          </select>
+        </div   >
+
+      </div   >
+
+      <div class="form-actions">
+        <button class="btn-secondary" onclick="toggleForm('form-editar-cita')">Cancelar</button>
+        <button class="btn-primary" onclick="actualizarCita()">Guardar Cambios</button>
+      </div   >
+
+    </div>
+
+        <div class="collapsible-form" id="form-cita">
+          <div class="card form-card">
+            <div class="card-header"><i class="fa-solid fa-calendar-plus"></i> Programar Cita</div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Paciente</label>
+                <select id="cita-id_paciente"></select>
+              </div>
+              <div class="form-group">
+                <label>Médico</label>
+                 <select id="cita-id_medico"></select>
+              </div>
+              <div class="form-group">
+                <label>Fecha de la cita</label>
+                <input type="date" id="cita-fecha_cita"/>
+              </div>
+              <div class="form-group">
+                <label>Hora de la cita</label>
+                <input type="time" id="cita-hora_cita"/>
+              </div>
+              <div class="form-group">
+                <label>Estado</label>
+                <select id="cita-estado">
+                  <option value="pendiente">Pendiente</option>
+                  <option value="completada">Completada</option>
+                  <option value="cancelada">Cancelada</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn-secondary" onclick="toggleForm('form-cita')">Cancelar</button>
+              <button class="btn-primary" onclick="crearCita()"><i class="fa-solid fa-save"></i> Guardar Cita</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulario edición cita (oculto) -->
+        <div class="collapsible-form" id="form-cita-edit">
+          <div class="card form-card">
+            <div class="card-header"><i class="fa-solid fa-calendar-pen"></i> Editar Cita</div>
+            <input type="hidden" id="cita-edit-id"/>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>ID Paciente</label>
+                <select id="cita-edit-id_paciente"></select>
+              </div>
+              <div class="form-group">
+                <label>ID Médico</label>
+                <select id="cita-edit-id_medico"></select>
+              </div>
+              <div class="form-group">
+                <label>Fecha de la cita</label>
+                <input type="date" id="cita-edit-fecha_cita"/>
+              </div>
+              <div class="form-group">
+                <label>Hora de la cita</label>
+                <input type="time" id="cita-edit-hora_cita"/>
+              </div>
+              <div class="form-group">
+                <label>Estado</label>
+                <select id="cita-edit-estado">
+                  <option value="pendiente">Pendiente</option>
+                  <option value="completada">Completada</option>
+                  <option value="cancelada">Cancelada</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn-secondary" onclick="toggleForm('form-cita-edit')">Cancelar</button>
+              <button class="btn-primary" onclick="actualizarCita()"><i class="fa-solid fa-save"></i> Actualizar Cita</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <i class="fa-solid fa-table"></i> Lista de Citas
+            <button class="btn-refresh" onclick="cargarCitas()"><i class="fa-solid fa-rotate"></i></button>
+          </div>
+          <div class="table-wrapper">
+            <table id="tabla-citas">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>ID Paciente</th>
+                  <th>ID Médico</th>
+                  <th>Fecha Cita</th>
+                  <th>Hora Cita</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td colspan="7" class="empty-row"><i class="fa-solid fa-spinner fa-spin"></i> Cargando...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== HISTORIAL ===== -->
+      <section id="section-historial" class="section">
+        <div class="page-header">
+          <div><h1 class="page-title">Historial Clínico</h1><p class="page-sub">Diagnósticos y tratamientos registrados</p></div>
+          <button class="btn-primary" onclick="toggleForm('form-historial')"><i class="fa-solid fa-plus"></i> Nuevo Registro</button>
+        </div>
+        <div id="form-editar-historial" class="collapsible-form">
+
+          <input type="hidden" id="edit-hist-id">
+
+          <div class="form-grid">
+          
+            <div class="form-group">
+              <label>ID Paciente</label>
+              <input id="edit-hist-id_paciente" type="number">
+            </div>
+          
+            <div class="form-group">
+              <label>Fecha</label>
+              <input id="edit-hist-fecha" type="date">
+            </div>
+          
+            <div class="form-group full-width">
+              <label>Diagnóstico</label>
+              <textarea id="edit-hist-diagnostico" rows="3"></textarea>
+            </div>
+          
+            <div class="form-group full-width">
+              <label>Tratamiento</label>
+              <textarea id="edit-hist-tratamiento" rows="3"></textarea>
+            </div>
+          
+          </div>
+        
+          <div class="form-actions">
+            <button class="btn-secondary" onclick="toggleForm('form-editar-historial')">Cancelar</button>
+            <button class="btn-primary" onclick="actualizarHistorial()">Guardar Cambios</button>
+          </div>
+        
+        </div>
+
+        <div class="collapsible-form" id="form-historial">
+          <div class="card form-card">
+            <div class="card-header"><i class="fa-solid fa-file-medical"></i> Registrar Historial</div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>ID Paciente</label>
+                <select id="hist-id_paciente"></select>
+              </div>
+              <div class="form-group">
+                <label>Fecha</label>
+                <input type="date" id="hist-fecha"/>
+              </div>
+              <div class="form-group full-width">
+                <label>Diagnóstico</label>
+                <textarea id="hist-diagnostico" rows="3" placeholder="Describa el diagnóstico..."></textarea>
+              </div>
+              <div class="form-group full-width">
+                <label>Tratamiento</label>
+                <textarea id="hist-tratamiento" rows="3" placeholder="Describa el tratamiento indicado..."></textarea>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn-secondary" onclick="toggleForm('form-historial')">Cancelar</button>
+              <button class="btn-primary" onclick="crearHistorial()"><i class="fa-solid fa-save"></i> Guardar Historial</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulario edición historial (oculto) -->
+        <div class="collapsible-form" id="form-historial-edit">
+          <div class="card form-card">
+            <div class="card-header"><i class="fa-solid fa-file-pen"></i> Editar Historial</div>
+            <input type="hidden" id="hist-edit-id"/>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>ID Paciente</label>
+                <select id="hist-edit-id_paciente"></select>
+              </div>
+              <div class="form-group">
+                <label>Fecha</label>
+                <input type="date" id="hist-edit-fecha"/>
+              </div>
+              <div class="form-group full-width">
+                <label>Diagnóstico</label>
+                <textarea id="hist-edit-diagnostico" rows="3" placeholder="Describa el diagnóstico..."></textarea>
+              </div>
+              <div class="form-group full-width">
+                <label>Tratamiento</label>
+                <textarea id="hist-edit-tratamiento" rows="3" placeholder="Describa el tratamiento indicado..."></textarea>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn-secondary" onclick="toggleForm('form-historial-edit')">Cancelar</button>
+              <button class="btn-primary" onclick="actualizarHistorial()"><i class="fa-solid fa-save"></i> Actualizar Historial</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <i class="fa-solid fa-table"></i> Historial Clínico
+            <button class="btn-refresh" onclick="cargarHistorial()"><i class="fa-solid fa-rotate"></i></button>
+          </div>
+          <div class="table-wrapper">
+            <table id="tabla-historial">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>ID Paciente</th>
+                  <th>Diagnóstico</th>
+                  <th>Tratamiento</th>
+                  <th>Fecha</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td colspan="6" class="empty-row"><i class="fa-solid fa-spinner fa-spin"></i> Cargando...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== MEDICAMENTOS ===== -->
+      <section id="section-medicamentos" class="section">
+        <div class="page-header">
+          <div><h1 class="page-title">Medicamentos</h1><p class="page-sub">Control de prescripciones y fármacos</p></div>
+          <button class="btn-primary" onclick="toggleForm('form-medicamento')"><i class="fa-solid fa-plus"></i> Nuevo Medicamento</button>
+        </div>
+        
+        <div class="collapsible-form" id="form-medicamento">
+          <div class="card form-card">
+            <div class="card-header"><i class="fa-solid fa-pills"></i> Registrar Medicamento</div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Nombre del Medicamento</label>
+                <input type="text" id="med2-nombre" placeholder="Nombre del medicamento"/>
+              </div>
+              <div class="form-group">
+                <label>ID Paciente</label>
+                <input type="number" id="med2-id_paciente" placeholder="ID del paciente">
+                </div>
+
+              <div class="form-group">
+                <label>Dosis</label>
+                <input type="text" id="med2-dosis" placeholder="Ej. 500mg"/>
+              </div>
+              <div class="form-group">
+                <label>Frecuencia</label>
+                <input type="text" id="med2-frecuencia" placeholder="Ej. Cada 8 horas"/>
+              </div>
+              <div class="form-group">
+                <label>Estado</label>
+                <select id="med2-estado">
+                  <option value="activo">Activo</option>
+                  <option value="suspendido">Suspendido</option>
+                  <option value="terminado">Terminado</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn-secondary" onclick="toggleForm('form-medicamento')">Cancelar</button>
+              <button class="btn-primary" onclick="crearMedicamento()"><i class="fa-solid fa-save"></i> Guardar Medicamento</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulario edición medicamento (oculto) -->
+        <div class="collapsible-form" id="form-medicamento-edit">
+          <div class="card form-card">
+            <div class="card-header"><i class="fa-solid fa-pen-to-square"></i> Editar Medicamento</div>
+            <input type="hidden" id="med2-edit-id"/>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Nombre del Medicamento</label>
+                <input type="text" id="med2-edit-nombre" placeholder="Nombre del medicamento"/>
+              </div>
+              <div class="form-group">
+                <label>ID Paciente</label>
+                 <input type="number" id="med2-edit-id_paciente">
+              </div>
+
+              <div class="form-group">
+                <label>Dosis</label>
+                <input type="text" id="med2-edit-dosis" placeholder="Ej. 500mg"/>
+              </div>
+              <div class="form-group">
+                <label>Frecuencia</label>
+                <input type="text" id="med2-edit-frecuencia" placeholder="Ej. Cada 8 horas"/>
+              </div>
+              <div class="form-group">
+                <label>Estado</label>
+                <select id="med2-edit-estado">
+                  <option value="activo">Activo</option>
+                  <option value="suspendido">Suspendido</option>
+                  <option value="terminado">Terminado</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn-secondary" onclick="toggleForm('form-medicamento-edit')">Cancelar</button>
+              <button class="btn-primary" onclick="actualizarMedicamento()"><i class="fa-solid fa-save"></i> Actualizar Medicamento</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <i class="fa-solid fa-table"></i> Lista de Medicamentos
+            <button class="btn-refresh" onclick="cargarMedicamentos()"><i class="fa-solid fa-rotate"></i></button>
+          </div>
+          <div class="table-wrapper">
+            <table id="tabla-medicamentos">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Nombre</th>
+                  <th>Dosis</th>
+                  <th>Frecuencia</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td colspan="6" class="empty-row"><i class="fa-solid fa-spinner fa-spin"></i> Cargando...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== RESULTADOS ===== -->
+      <section id="section-resultados" class="section">
+        <div class="page-header">
+          <div><h1 class="page-title">Resultados de Laboratorio</h1><p class="page-sub">Análisis clínicos y estudios de laboratorio</p></div>
+          <button class="btn-primary" onclick="toggleForm('form-resultado')"><i class="fa-solid fa-plus"></i> Nuevo Resultado</button>
+        </div>
+        
+        <div class="collapsible-form" id="form-resultado">
+          <div class="card form-card">
+            <div class="card-header"><i class="fa-solid fa-flask"></i> Registrar Resultado</div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>ID Paciente</label>
+                <select id="res-id_paciente"></select>
+              </div>
+              <div class="form-group">
+                <label>Prueba</label>
+                <input type="text" id="res-prueba" placeholder="Ej. Glucosa, Colesterol"/>
+              </div>
+              <div class="form-group">
+                <label>Valor</label>
+                <input type="text" id="res-valor" placeholder="Ej. 95 mg/dL"/>
+              </div>
+              <div class="form-group">
+                <label>Estado</label>
+                <select id="res-estado">
+                  <option value="normal">Normal</option>
+                  <option value="anormal">Anormal</option>
+                  <option value="critico">Crítico</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Fecha del estudio</label>
+                <input type="date" id="res-fecha"/>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn-secondary" onclick="toggleForm('form-resultado')">Cancelar</button>
+              <button class="btn-primary" onclick="crearResultado()"><i class="fa-solid fa-save"></i> Guardar Resultado</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulario edición resultado (oculto) -->
+        <div class="collapsible-form" id="form-resultado-edit">
+          <div class="card form-card">
+            <div class="card-header"><i class="fa-solid fa-pen-to-square"></i> Editar Resultado</div>
+            <input type="hidden" id="res-edit-id"/>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>ID Paciente</label>
+                <select id="res-edit-id_paciente"></select>
+              </div>
+              <div class="form-group">
+                <label>Prueba</label>
+                <input type="text" id="res-edit-prueba" placeholder="Ej. Glucosa, Colesterol"/>
+              </div>
+              <div class="form-group">
+                <label>Valor</label>
+                <input type="text" id="res-edit-valor" placeholder="Ej. 95 mg/dL"/>
+              </div>
+              <div class="form-group">
+                <label>Estado</label>
+                <select id="res-edit-estado">
+                  <option value="normal">Normal</option>
+                  <option value="anormal">Anormal</option>
+                  <option value="critico">Crítico</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Fecha del estudio</label>
+                <input type="date" id="res-edit-fecha"/>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn-secondary" onclick="toggleForm('form-resultado-edit')">Cancelar</button>
+              <button class="btn-primary" onclick="actualizarResultado()"><i class="fa-solid fa-save"></i> Actualizar Resultado</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <i class="fa-solid fa-table"></i> Lista de Resultados
+            <button class="btn-refresh" onclick="cargarResultados()"><i class="fa-solid fa-rotate"></i></button>
+          </div>
+          <div class="table-wrapper">
+            <table id="tabla-resultados">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>ID Paciente</th>
+                  <th>Prueba</th>
+                  <th>Valor</th>
+                  <th>Estado</th>
+                  <th>Fecha</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td colspan="7" class="empty-row"><i class="fa-solid fa-spinner fa-spin"></i> Cargando...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast"></div>
+
+  <<script>
+document.addEventListener("DOMContentLoaded", () => {
+  navigate('dashboard');
+});
+</script>
+
+<script src="app.js"></script>
+
+  
+</body>
+</html>

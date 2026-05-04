@@ -1,0 +1,4 @@
+expediente_api/
+__pycache__/
+*.pyc
+.env
