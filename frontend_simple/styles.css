@@ -785,3 +785,41 @@ tbody td:first-child {
   .page-title { font-size: 20px; }
   .stat-value { font-size: 26px; }
 }
+.login-body {
+  background: #f0f2f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.login-container {
+  width: 100%;
+  max-width: 380px;
+}
+
+.login-card {
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.login-title {
+  font-size: 28px;
+  margin-bottom: 5px;
+  color: #1e293b;
+}
+
+.login-sub {
+  color: #64748b;
+  margin-bottom: 25px;
+}
+
+.login-footer {
+  margin-top: 20px;
+  font-size: 12px;
+  color: #94a3b8;
+}

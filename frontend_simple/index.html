@@ -9,6 +9,18 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
 </head>
 <body>
+  
+
+
+  <script>
+requireRole(["admin"]);
+</script>
+
+<script>
+  if (!localStorage.getItem("token")) {
+    window.location.href = "login.html";
+  }
+</script>
 
   <!-- SIDEBAR -->
   <aside class="sidebar" id="sidebar">
@@ -906,6 +918,9 @@
 
     </main>
   </div>
+<button class="btn-icon" onclick="logout()">
+  <i class="fa-solid fa-right-from-bracket"></i>
+</button>
 
   <!-- TOAST -->
   <div id="toast" class="toast"></div>

@@ -4,7 +4,85 @@
    ========================================== */
 
 const API = 'http://127.0.0.1:8000';
+// ==========================
+// LOGIN CON ROLES
+// ==========================
+document.addEventListener("DOMContentLoaded", () => {
+    const form = document.getElementById("loginForm");
+    if (form) {
+        form.addEventListener("submit", login);
+    }
+});
 
+async function login(e) {
+    e.preventDefault();
+
+    const correo = document.getElementById("correo").value.trim();
+    const password = document.getElementById("password").value.trim();
+    const rol = document.getElementById("rol").value;
+
+    if (!correo || !password || !rol) {
+        alert("Todos los campos son obligatorios");
+        return;
+    }
+
+    try {
+        const res = await fetch(`${API}/auth/login`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ correo, password })
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+            alert(data.detail || "Error al iniciar sesión");
+            return;
+        }
+
+        // Guardar datos
+        localStorage.setItem("token", data.token);
+        localStorage.setItem("nombre", data.nombre);
+        localStorage.setItem("rol", rol);
+
+        // Redirigir según rol
+        redirectByRole();
+
+    } catch (err) {
+        alert("Error de conexión con el servidor");
+    }
+}
+function logout() {
+    localStorage.clear();
+    window.location.href = "login.html";
+}
+
+// ==========================
+// REDIRECCIÓN POR ROL
+// ==========================
+function redirectByRole() {
+    const rol = localStorage.getItem("rol");
+
+    if (rol === "admin") {
+        window.location.href = "index.html";
+    } else if (rol === "medico") {
+        window.location.href = "dashboard_medico.html";
+    } else if (rol === "paciente") {
+        window.location.href = "dashboard_paciente.html";
+    } else {
+        window.location.href = "login.html";
+    }
+}
+
+// ==========================
+// PROTEGER PÁGINAS
+// ==========================
+function requireRole(rolesPermitidos) {
+    const rol = localStorage.getItem("rol");
+    if (!rol || !rolesPermitidos.includes(rol)) {
+        window.location.href = "login.html";
+    }
+}
 /* ==========================================
    UTILIDADES
    ========================================== */
@@ -131,6 +209,25 @@ async function loadDashboard() {
     // silencioso
   }
 }
+async function login() {
+  const correo = document.getElementById("login-correo").value;
+  const password = document.getElementById("login-password").value;
+
+  const res = await fetch("http://127.0.0.1:8000/auth/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ correo, password })
+  });
+
+  const data = await res.json();
+
+  if (res.ok) {
+    localStorage.setItem("token", data.token);
+    window.location.href = "index.html";
+  } else {
+    alert(data.detail);
+  }
+}
 
 /* ==========================================
    PACIENTES
@@ -159,11 +256,7 @@ async function cargarPacientes() {
 
           <button class="btn-delete" onclick="eliminarPaciente(${p.id_paciente})">
             <i class="fa-solid fa-trash"></i>
-          </button>
-
-          <button class="btn-expediente" onclick="generarExpediente(${p.id_paciente})">
-            <i class="fa-solid fa-file-medical"></i>
-          </button>
+            </button>
         </td>
       </tr>
     `);
@@ -174,7 +267,6 @@ async function cargarPacientes() {
     tbody.innerHTML = `<tr><td colspan="8" class="empty-row">⚠ No se pudo conectar con la API: ${e.message}</td></tr>`;
   }
 }
-
 async function eliminarPaciente(id) {
   if (!confirm("¿Seguro que deseas eliminar este paciente?")) return;
 
@@ -235,7 +327,7 @@ async function crearPaciente() {
     fecha_nacimiento: document.getElementById('pac-fecha_nacimiento').value,
     telefono:         document.getElementById('pac-telefono').value.trim(),
     correo:           document.getElementById('pac-correo').value.trim(),
-    direccion:        document.getElementById('pac-direccion').value.trim()
+    direccion: document.getElementById('pac-direccion').value.trim()
   };
 
   if (!body.nombre || !body.apellido || !body.fecha_nacimiento) {
@@ -421,7 +513,7 @@ async function crearCita() {
     id_paciente: parseInt(document.getElementById('cita-id_paciente').value) || null,
     id_medico:   parseInt(document.getElementById('cita-id_medico').value) || null,
     fecha_cita:  document.getElementById('cita-fecha_cita').value,
-    hora_cita:   document.getElementById('cita-hora_cita').value,
+    hora_cita: document.getElementById('cita-hora_cita').value,
     estado:      document.getElementById('cita-estado').value
   };
 
@@ -504,7 +596,7 @@ async function cargarHistorial() {
   tbody.innerHTML = `<tr><td colspan="6" class="empty-row"><i class="fa-solid fa-spinner fa-spin"></i> Cargando...</td></tr>`;
 
   try {
-    const data = await apiFetch('GET', '/historial');
+    const data = await apiFetch('GET', '/historiales');
     const rows = (data || []).map((h, i) => `
       <tr>
         <td>${h.id_historial ?? i + 1}</td>
@@ -531,9 +623,10 @@ async function cargarHistorial() {
     tbody.innerHTML = `<tr><td colspan="6" class="empty-row">⚠ No se pudo conectar con la API: ${e.message}</td></tr>`;
   }
 }
+
 async function abrirEditarHistorial(id) {
   try {
-    const h = await apiFetch('GET', `/historial/${id}`);
+    const h = await apiFetch('GET', `/historiales/${id}`);
 
     document.getElementById('edit-hist-id').value = h.id_historial;
     document.getElementById('edit-hist-id_paciente').value = h.id_paciente;
@@ -547,6 +640,7 @@ async function abrirEditarHistorial(id) {
     showToast(`Error al cargar datos: ${e.message}`, "error");
   }
 }
+
 async function actualizarHistorial() {
   const id = document.getElementById('edit-hist-id').value;
 
@@ -558,7 +652,7 @@ async function actualizarHistorial() {
   };
 
   try {
-    await apiFetch('PUT', `/historial/${id}`, body);
+    await apiFetch('PUT', `/historiales/${id}`, body);
     showToast("Historial actualizado", "success");
     toggleForm('form-editar-historial');
     cargarHistorial();
@@ -567,17 +661,19 @@ async function actualizarHistorial() {
   }
 }
 
+
 async function eliminarHistorial(id) {
   if (!confirm("¿Seguro que deseas eliminar este registro?")) return;
 
   try {
-    await apiFetch('DELETE', `/historial/${id}`);
+    await apiFetch('DELETE', `/historiales/${id}`);
     showToast("Historial eliminado", "success");
     cargarHistorial();
   } catch (e) {
     showToast(`Error al eliminar: ${e.message}`, "error");
   }
 }
+
 
 
 async function crearHistorial() {
@@ -594,7 +690,7 @@ async function crearHistorial() {
   }
 
   try {
-    await apiFetch('POST', '/historial', body);
+    await apiFetch('POST', '/historiales', body);
     showToast('Historial registrado correctamente', 'success');
     toggleForm('form-historial');
 

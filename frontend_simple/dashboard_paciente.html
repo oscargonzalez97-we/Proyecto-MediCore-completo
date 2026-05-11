@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MediCore — Panel del Paciente</title>
+
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+</head>
+
+<body onload="requireRole(['paciente']); navigate('citas');">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+      <div class="brand-text">
+        <span class="brand-name">MediCore</span>
+        <span class="brand-sub">Panel Paciente</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <span class="nav-label">Mi Información</span>
+
+      <a href="#" class="nav-item active" data-section="citas" onclick="navigate('citas')">
+        <i class="fa-solid fa-calendar-check"></i><span>Mis Citas</span>
+      </a>
+
+      <a href="#" class="nav-item" data-section="historial" onclick="navigate('historial')">
+        <i class="fa-solid fa-file-medical"></i><span>Mi Historial</span>
+      </a>
+
+      <a href="#" class="nav-item" data-section="resultados" onclick="navigate('resultados')">
+        <i class="fa-solid fa-flask"></i><span>Resultados</span>
+      </a>
+
+      <a href="#" class="nav-item" data-section="medicamentos" onclick="navigate('medicamentos')">
+        <i class="fa-solid fa-pills"></i><span>Medicamentos</span>
+      </a>
+
+      <span class="nav-label">Cuenta</span>
+      <a href="#" class="nav-item" onclick="logout()">
+        <i class="fa-solid fa-right-from-bracket"></i><span>Salir</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- MAIN WRAPPER -->
+  <div class="main-wrapper">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+      <div class="topbar-title" id="topbarTitle">Mis Citas</div>
+      <div class="topbar-actions">
+        <div class="topbar-avatar">PT</div>
+      </div>
+    </header>
+
+    <!-- CONTENIDO -->
+    <main class="content">
+
+      <!-- ===== CITAS (READ ONLY) ===== -->
+      <section id="section-citas" class="section active">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Mis Citas</h1>
+            <p class="page-sub">Listado de citas programadas</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <i class="fa-solid fa-table"></i> Citas Programadas
+            <button class="btn-refresh" onclick="cargarCitas()"><i class="fa-solid fa-rotate"></i></button>
+          </div>
+
+          <div class="table-wrapper">
+            <table id="tabla-citas">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Médico</th>
+                  <th>Fecha</th>
+                  <th>Hora</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td colspan="5" class="empty-row"><i class="fa-solid fa-spinner fa-spin"></i> Cargando...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== HISTORIAL (READ ONLY) ===== -->
+      <section id="section-historial" class="section">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Mi Historial Clínico</h1>
+            <p class="page-sub">Diagnósticos y tratamientos recibidos</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <i class="fa-solid fa-table"></i> Historial Clínico
+            <button class="btn-refresh" onclick="cargarHistorial()"><i class="fa-solid fa-rotate"></i></button>
+          </div>
+
+          <div class="table-wrapper">
+            <table id="tabla-historial">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Diagnóstico</th>
+                  <th>Tratamiento</th>
+                  <th>Fecha</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td colspan="4" class="empty-row"><i class="fa-solid fa-spinner fa-spin"></i> Cargando...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== RESULTADOS (READ ONLY) ===== -->
+      <section id="section-resultados" class="section">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Resultados de Laboratorio</h1>
+            <p class="page-sub">Análisis clínicos realizados</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <i class="fa-solid fa-table"></i> Resultados
+            <button class="btn-refresh" onclick="cargarResultados()"><i class="fa-solid fa-rotate"></i></button>
+          </div>
+
+          <div class="table-wrapper">
+            <table id="tabla-resultados">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Prueba</th>
+                  <th>Valor</th>
+                  <th>Estado</th>
+                  <th>Fecha</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td colspan="5" class="empty-row"><i class="fa-solid fa-spinner fa-spin"></i> Cargando...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== MEDICAMENTOS (READ ONLY) ===== -->
+      <section id="section-medicamentos" class="section">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Medicamentos Recetados</h1>
+            <p class="page-sub">Tratamientos asignados por el médico</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <i class="fa-solid fa-table"></i> Medicamentos
+            <button class="btn-refresh" onclick="cargarMedicamentos()"><i class="fa-solid fa-rotate"></i></button>
+          </div>
+
+          <div class="table-wrapper">
+            <table id="tabla-medicamentos">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Nombre</th>
+                  <th>Dosis</th>
+                  <th>Frecuencia</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td colspan="5" class="empty-row"><i class="fa-solid fa-spinner fa-spin"></i> Cargando...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast"></div>
+
+  <!-- SCRIPTS -->
+ 
+  <script src="app_paciente.js"></script>
+
+</body>
+</html>

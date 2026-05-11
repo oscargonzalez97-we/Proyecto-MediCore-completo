@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Login | MediCore</title>
+
+    <link rel="stylesheet" href="logstyle.css">
+
+    <!-- Icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <script src="auth.js"></script>
+
+</head>
+<body>
+
+    <div class="login-container">
+
+        <!-- LADO IZQUIERDO -->
+        <div class="login-left">
+
+            <div class="brand">
+                <div class="logo">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                </div>
+
+                <div>
+                    <h1>MediCore</h1>
+                    <p>Sistema Médico</p>
+                </div>
+            </div>
+
+            <div class="welcome-content">
+                <span class="tag">Plataforma Clínica</span>
+
+                <h2>
+                    Gestión médica moderna
+                    y segura
+                </h2>
+
+                <p>
+                    Administra pacientes, médicos, historial clínico,
+                    medicamentos y resultados desde un solo lugar.
+                </p>
+
+                <div class="features">
+
+                    <div class="feature-card">
+                        <i class="fa-solid fa-user-doctor"></i>
+                        <span>Médicos</span>
+                    </div>
+
+                    <div class="feature-card">
+                        <i class="fa-solid fa-bed"></i>
+                        <span>Pacientes</span>
+                    </div>
+
+                    <div class="feature-card">
+                        <i class="fa-solid fa-file-waveform"></i>
+                        <span>Historial</span>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- LADO DERECHO -->
+        <div class="login-right">
+
+            <div class="login-box">
+
+                <div class="login-header">
+                    <h2>Iniciar Sesión</h2>
+                    <p>Accede con tus credenciales</p>
+                </div>
+
+                <form id="loginForm">
+
+                    <div class="input-group">
+                        <label>Correo Electrónico</label>
+
+                        <div class="input-icon">
+                            <i class="fa-solid fa-envelope"></i>
+
+                            <input
+                                type="email"
+                                id="correo"
+                                placeholder="ejemplo@correo.com"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Contraseña</label>
+
+                        <div class="input-icon">
+                            <i class="fa-solid fa-lock"></i>
+
+                            <input
+                                type="password"
+                                id="password"
+                                placeholder="********"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Rol</label>
+
+                        <div class="input-icon">
+                            <i class="fa-solid fa-user-shield"></i>
+
+                            <select id="rol" required>
+                                <option value="">Selecciona un rol</option>
+                                <option value="admin">Administrador</option>
+                                <option value="medico">Médico</option>
+                                <option value="paciente">Paciente</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="login-btn">
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                        Ingresar
+                    </button>
+
+                </form>
+
+                <div class="bottom-text">
+                    Sistema Clínico Profesional
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

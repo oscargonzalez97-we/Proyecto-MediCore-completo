@@ -1,41 +1,50 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.routes import pacientes, medicos, citas, historial, medicamentos, resultados
+from app.routes.auth_routes import router as auth_router
+from app.routes.paciente_routes import router as paciente_router
+from app.routes.medico_routes import router as medico_router
+from app.routes.cita_routes import router as cita_router
+from app.routes.historial_routes import router as historial_router
+from app.routes.medicamento_routes import router as medicamento_router
+from app.routes.receta_routes import router as receta_router
+from app.routes.detalle_receta_routes import router as detalle_router
+from app.routes.resultado_routes import router as resultado_router
+from app.routes.usuario_routes import router as usuario_router
 
-app = FastAPI()
+app = FastAPI(title="API Expediente Médico")
 
-# 🔥 SOLUCIÓN CORS (esto es lo que te falta)
+# 🔥 AQUI VA EL CORS (justo después de crear la app)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # en producción cambias esto
+    allow_origins=["*"],  # en producción cámbialo por tu dominio
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
 # Rutas
-app.include_router(pacientes.router)
-app.include_router(medicos.router)
-app.include_router(citas.router)
-app.include_router(historial.router)
-app.include_router(medicamentos.router)
-app.include_router(resultados.router)
+app.include_router(auth_router)
+app.include_router(paciente_router)
+app.include_router(medico_router)
+app.include_router(cita_router)
+app.include_router(historial_router)
+app.include_router(medicamento_router)
+app.include_router(receta_router)
+app.include_router(detalle_router)
+app.include_router(resultado_router)
+app.include_router(usuario_router)
 
-from app.models.queries import (
-    PacienteModel,
-    CitaModel,
-    HistorialModel,
-    MedicamentoModel,
-    ResultadoModel
+@app.get("/")
+def home():
+    return {"mensaje": "API funcionando correctamente"}
+from fastapi.middleware.cors import CORSMiddleware
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # o ["http://127.0.0.1:5500"]
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
-@app.get("/expediente/{id_paciente}")
-def expediente(id_paciente: int):
-    return {
-        "paciente": PacienteModel.obtener(id_paciente),
-        "citas": CitaModel.listar_por_paciente(id_paciente),
-        "historial": HistorialModel.listar_por_paciente(id_paciente),
-        "medicamentos": MedicamentoModel.listar_por_paciente(id_paciente),
-        "resultados": ResultadoModel.listar_por_paciente(id_paciente)
-    }
